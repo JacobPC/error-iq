@@ -1,0 +1,73 @@
+{
+  "name": "error-iq",
+  "version": "0.1.0",
+  "description": "TypeScript-first RFC 9457 Problem Details + HTTP error with Express/Fastify/Koa/Nest middlewares.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your/repo.git"
+  },
+  "homepage": "https://github.com/your/repo#readme",
+  "author": "",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./express": {
+      "types": "./dist/middlewares/express.d.ts",
+      "import": "./dist/middlewares/express.js",
+      "require": "./dist/middlewares/express.cjs"
+    },
+    "./fastify": {
+      "types": "./dist/middlewares/fastify.d.ts",
+      "import": "./dist/middlewares/fastify.js",
+      "require": "./dist/middlewares/fastify.cjs"
+    },
+    "./koa": {
+      "types": "./dist/middlewares/koa.d.ts",
+      "import": "./dist/middlewares/koa.js",
+      "require": "./dist/middlewares/koa.cjs"
+    },
+    "./nest": {
+      "types": "./dist/middlewares/nest.d.ts",
+      "import": "./dist/middlewares/nest.js",
+      "require": "./dist/middlewares/nest.cjs"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsup --watch"
+  },
+  "devDependencies": {
+    "@types/express": "4",
+    "@types/koa": "2",
+    "tsup": "^8.0.1",
+    "typescript": "^5.5.4"
+  },
+  "keywords": [
+    "rfc9457",
+    "problem+json",
+    "http-errors",
+    "express",
+    "fastify",
+    "koa",
+    "nest",
+    "typescript"
+  ],
+  "packageManager": "pnpm@9.12.3+sha512.cce0f9de9c5a7c95bef944169cc5dfe8741abfb145078c0d508b868056848a87c81e626246cb60967cbd7fd29a6c062ef73ff840d96b3c86c40ac92cf4a813ee",
+  "dependencies": {
+    "@nestjs/common": "^11.1.6",
+    "express": "^5.1.0",
+    "fastify": "^5.6.0",
+    "koa": "^3.0.1"
+  }
+}
