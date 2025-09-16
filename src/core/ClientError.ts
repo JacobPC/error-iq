@@ -10,9 +10,9 @@ export class Unauthorized extends HttpErrorBase {
   status: number = 401;
   title: string = 'Unauthorized';
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, wwwAuthenticate: string | null = null) {
-    super(detail, instance, extensions);
-    this.wwwAuthenticate = wwwAuthenticate;
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; wwwAuthenticate?: string | null; headers?: Record<string, string> | null }) {
+    super(options);
+    this.wwwAuthenticate = options?.wwwAuthenticate ?? null;
   }
 }
 
@@ -31,9 +31,9 @@ export class MethodNotAllowed extends HttpErrorBase {
   status: number = 405;
   title: string = 'Method Not Allowed';
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, allow: string[] = []) {
-    super(detail, instance, extensions);
-    this.allow = allow;
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; allow?: string[]; headers?: Record<string, string> | null }) {
+    super(options);
+    this.allow = options?.allow ?? [];
   }
 }
 
@@ -57,9 +57,9 @@ export class Conflict extends HttpErrorBase {
   status: number = 409;
   title: string = 'Conflict';
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, retryAfter: number | null = null) {
-    super(detail, instance, extensions);
-    this.retryAfter = retryAfter;
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; retryAfter?: number | null; headers?: Record<string, string> | null }) {
+    super(options);
+    this.retryAfter = options?.retryAfter ?? null;
   }
 }
 
@@ -133,9 +133,9 @@ export class TooManyRequests extends HttpErrorBase {
   status: number = 429;
   title: string = 'Too Many Requests';
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, retryAfter: number | null = null) {
-    super(detail, instance, extensions);
-    this.retryAfter = retryAfter;
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; retryAfter?: number | null; headers?: Record<string, string> | null }) {
+    super(options);
+    this.retryAfter = options?.retryAfter ?? null;
   }
 }
 

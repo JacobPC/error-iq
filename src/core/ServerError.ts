@@ -20,9 +20,9 @@ export class ServiceUnavailable extends HttpErrorBase {
   status: number = 503;
   title: string = 'Service Unavailable';
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, retryAfter: number | null = null) {
-    super(detail, instance, extensions);
-    this.retryAfter = retryAfter;
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; retryAfter?: number | null; headers?: Record<string, string> | null }) {
+    super(options);
+    this.retryAfter = options?.retryAfter ?? null;
   }
 }
 

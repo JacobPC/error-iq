@@ -19,12 +19,12 @@ export class HttpErrorBase extends Error implements HttpProblem {
   extensions: Record<string, unknown> | null = null;
   headers: Record<string, string> | null = null;
 
-  constructor(detail: string | null = null, instance: string | null = null, extensions: Record<string, unknown> | null = null, headers?: Record<string, string>) {
+  constructor(options?: { detail?: string | null; instance?: string | null; extensions?: Record<string, unknown> | null; headers?: Record<string, string> | null }) {
     super();
-    this.detail = detail;
-    this.instance = instance;
-    this.extensions = extensions;
-    this.headers = headers ?? null;
+    this.detail = options?.detail ?? null;
+    this.instance = options?.instance ?? null;
+    this.extensions = options?.extensions ?? null;
+    this.headers = options?.headers ?? null;
   }
 }
 
