@@ -11,7 +11,7 @@
     "url": "git+https://github.com/JacobPC/error-iq.git"
   },
   "homepage": "https://github.com/JacobPC/error-iq#readme",
-  "author": "",
+  "author": "JacobPC",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
