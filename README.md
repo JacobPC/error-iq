@@ -1,17 +1,17 @@
-# error-iq
+# @common-sense/error-iq
 
 TypeScript-first RFC 9457 Problem Details built around explicit HttpError classes, with plug-and-play Express, Fastify, Koa, and Nest integrations. Defaults are standard-compliant and ready out-of-the-box.
 
 ## Install
 
 ```bash
-pnpm add error-iq
+pnpm add @common-sense/error-iq
 ```
 
 ## Core usage
 
 ```ts
-import { BadRequest, UnprocessableContent, ServiceUnavailable, contentTypeProblemJson } from 'error-iq';
+import { BadRequest, UnprocessableContent, ServiceUnavailable, contentTypeProblemJson } from '@common-sense/error-iq';
 
 throw new BadRequest('Invalid input');
 throw new UnprocessableContent('Bad data');
@@ -24,19 +24,19 @@ throw new ServiceUnavailable('Try later');
 
 ```ts
 // 401 Unauthorized with WWW-Authenticate
-import { Unauthorized } from 'error-iq';
+import { Unauthorized } from '@common-sense/error-iq';
 throw new Unauthorized('Invalid token', /* instance */ null, /* extensions */ null, /* WWW-Authenticate */ 'Bearer realm="api", error="invalid_token"');
 ```
 
 ```ts
 // 409 Conflict with Retry-After (seconds)
-import { Conflict } from 'error-iq';
+import { Conflict } from '@common-sense/error-iq';
 throw new Conflict('Resource conflict', /* instance */ null, /* extensions */ null, /* retryAfter */ 60);
 ```
 
 ```ts
 // 500 Internal Server Error with detail, instance, and extensions
-import { InternalServerError } from 'error-iq';
+import { InternalServerError } from '@common-sense/error-iq';
 throw new InternalServerError(
   'Unexpected failure while processing order 123',
   '/orders/123',
@@ -48,7 +48,7 @@ throw new InternalServerError(
 
 ```ts
 import express from 'express';
-import { express as erriq, UnprocessableContent } from 'error-iq';
+import { express as erriq, UnprocessableContent } from '@common-sense/error-iq';
 
 const app = express();
 
@@ -67,8 +67,8 @@ app.listen(3000);
 
 ```ts
 import Fastify from 'fastify';
-import { registerFastifyHandler } from 'error-iq/fastify';
-import { Conflict } from 'error-iq';
+import { registerFastifyHandler } from '@common-sense/error-iq/fastify';
+import { Conflict } from '@common-sense/error-iq';
 
 const app = Fastify();
 registerFastifyHandler(app);
@@ -84,8 +84,8 @@ app.listen({ port: 3000 });
 
 ```ts
 import Koa from 'koa';
-import { errorMiddleware } from 'error-iq/koa';
-import { NotFound } from 'error-iq';
+import { errorMiddleware } from '@common-sense/error-iq/koa';
+import { NotFound } from '@common-sense/error-iq';
 
 const app = new Koa();
 app.use(errorMiddleware());
@@ -101,8 +101,8 @@ app.listen(3000);
 
 ```ts
 import { NestFactory } from '@nestjs/core';
-import { ProblemFilter } from 'error-iq/nest';
-import { Forbidden } from 'error-iq';
+import { ProblemFilter } from '@common-sense/error-iq/nest';
+import { Forbidden } from '@common-sense/error-iq';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -135,7 +135,7 @@ The middlewares automatically serialize thrown errors as RFC 9457 Problem Detail
 - Client error classes: BadRequest, Unauthorized, Forbidden, NotFound, MethodNotAllowed, NotAcceptable, ProxyAuthenticationRequired, RequestTimeout, Conflict, Gone, LengthRequired, PreconditionFailed, PayloadTooLarge, URITooLong, UnsupportedMediaType, RangeNotSatisfiable, ExpectationFailed, IAmATeapot, UnprocessableContent, TooEarly, UpgradeRequired, PreconditionRequired, TooManyRequests, RequestHeaderFieldsTooLarge, UnavailableForLegalReasons
 - Server error classes: InternalServerError, NotImplemented, BadGateway, ServiceUnavailable, GatewayTimeout, HTTPVersionNotSupported, InsufficientStorage, LoopDetected, NotExtended, NetworkAuthenticationRequired
 - contentTypeProblemJson – `application/problem+json`
-- Framework adapters: `error-iq/express`, `error-iq/fastify`, `error-iq/koa`, `error-iq/nest`
+- Framework adapters: `@common-sense/error-iq/express`, `@common-sense/error-iq/fastify`, `@common-sense/error-iq/koa`, `@common-sense/error-iq/nest`
 
 ## License
 MIT

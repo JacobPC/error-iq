@@ -1,13 +1,16 @@
 {
-  "name": "error-iq",
-  "version": "0.1.0",
+  "name": "@common-sense/error-iq",
+  "version": "0.1.1",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "TypeScript-first RFC 9457 Problem Details + HTTP error with Express/Fastify/Koa/Nest middlewares.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your/repo.git"
+    "url": "git+https://github.com/JacobPC/error-iq.git"
   },
-  "homepage": "https://github.com/your/repo#readme",
+  "homepage": "https://github.com/JacobPC/error-iq#readme",
   "author": "",
   "type": "module",
   "main": "./dist/index.cjs",
